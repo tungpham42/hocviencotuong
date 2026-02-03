@@ -1,0 +1,128 @@
+/* src/index.css */
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap");
+
+:root {
+  --warm-bg: #fdfbf7;
+  --paper-bg: #ffffff;
+  --primary-accent: #d46b47;
+  --text-main: #4a3b32;
+  --text-light: #8c7b70;
+  --border-color: #eee5d5;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Fix horizontal scroll overflow */
+  font-family: "Lexend Deca", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--warm-bg);
+  color: var(--text-main);
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px; /* Thinner on mobile feels better */
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dcd0c0;
+  border-radius: 10px;
+}
+
+/* MOBILE OVERLAY ANIMATION */
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mobile-overlay {
+  animation: fadeInOverlay 0.3s ease-out forwards;
+}
+
+/* MARKDOWN STYLING */
+.markdown-body {
+  font-family: "Lexend Deca", sans-serif !important;
+  color: var(--text-main);
+  line-height: 1.7;
+  word-wrap: break-word; /* Prevent long words breaking layout */
+}
+
+/* Make markdown images/tables responsive */
+.markdown-body img,
+.markdown-body table,
+.markdown-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.4em;
+  color: #2c1e14;
+  margin-top: 1.2em;
+  font-weight: 700;
+  font-size: 1.4em; /* Slightly smaller for mobile safety */
+}
+
+.markdown-body p {
+  font-size: 15px; /* Readable on mobile */
+  color: var(--text-main);
+  margin-bottom: 1.2em;
+}
+
+.markdown-body strong {
+  color: var(--primary-accent);
+}
+
+.markdown-body blockquote {
+  background-color: #fff9f0;
+  border-left: 4px solid var(--primary-accent);
+  color: var(--text-main);
+  padding: 0.8em 1.2em;
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  margin: 1em 0;
+}
+
+.markdown-body code {
+  background-color: #f0e6dc;
+  color: #c04000;
+  border-radius: 6px;
+  padding: 0.2em 0.5em;
+  font-family: "Consolas", monospace;
+  font-size: 0.9em;
+  white-space: pre-wrap; /* Wrap code on mobile */
+}
+
+/* Animation for content loading */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
